@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Finalizar Compra - CarFé</title>
+  <style>
+    body {
+      margin: 0; 
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(to right, #5e4c41, #a47148);
+      color: #fff;
+      padding: 40px 20px;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .item {
+      background: rgba(255,255,255,0.1);
+      margin-bottom: 20px;
+      padding: 15px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 20px;
+    }
+    img {
+      width: 100px;
+      border-radius: 8px;
+    }
+    button {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: 0.3s;
+    }
+    .voltar-btn { background: #555; color: #fff; }
+    .confirmar-btn { background: #28a745; color: #fff; }
+    button:hover { opacity: 0.85; }
+    .total {
+      font-size: 20px;
+      margin-top: 20px;
+      text-align: right;
+    }
+  </style>
+</head>
+<body>
+  <h1>Finalizar Compra</h1>
+
+  <div id="lista-compra"></div>
+  <p class="total" id="total-compra"></p>
+
+  <button class="voltar-btn" onclick="window.location.href='index.html'">⬅ Voltar para o Início</button>
+  <button class="confirmar-btn" onclick="window.location.href='cadastro.html'"confirmarCompra()>✅ Confirmar Compra</button>
+
+  <script>
+    const lista = document.getElementById('lista-compra');
+    const totalCompra = document.getElementById('total-compra');
+    const carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+
+    if (carrinho.length === 0) {
+      lista.innerHTML = "<p>Seu carrinho está vazio.</p>";
+    } else {
+      let total = 0;
+      carrinho.forEach(item => {
+        const div = document.createElement('div');
+        div.className = "item";
+        div.innerHTML = `
+          <img src="${item.imagem}" alt="${item.nome}">
+          <div>
+            <h3>${item.nome}</h3>
+            <p>Preço: R$ ${item.preco.toFixed(2)}</p>
+          </div>
+        `;
+        lista.appendChild(div);
+        total += item.preco;
+      });
+      totalCompra.textContent = `Total: R$ ${total.toFixed(2)}`;
+    }
+
+    function confirmarCompra() {
+      if (carrinho.length === 0) {
+        alert("Seu carrinho está vazio!");
+      } else {
+        alert("Compra confirmada! Obrigado pela preferência. ☕");
+        localStorage.removeItem('carrinho');
+        window.location.href = 'index.html';
+      }
+    }
+  </script>
+</body>
+</html>

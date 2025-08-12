@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Finalizar Compra - CarFé</title>
+  <style>
+    body {
+      margin: 0; font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: linear-gradient(to right, #5e4c41, #a47148);
+      color: #fff; padding: 40px 20px;
+    }
+    h1 { text-align: center; margin-bottom: 40px; font-size: 2.5rem; }
+    .produto {
+      background-color: rgba(255, 255, 255, 0.1);
+      border-radius: 15px; padding: 20px; max-width: 600px;
+      margin: 0 auto 20px; text-align: center;
+    }
+    .produto img { width: 200px; border-radius: 10px; margin-bottom: 15px; }
+    .btn-voltar {
+      display: inline-block; background-color: #555; color: #fff; padding: 10px 20px;
+      border-radius: 8px; text-decoration: none; margin-bottom: 20px; border: none; cursor: pointer;
+    }
+    .btn-excluir {
+      background-color: #a94442; color: white; padding: 8px 15px;
+      border: none; border-radius: 6px; cursor: pointer; margin-top: 10px;
+    }
+    .btn-excluir:hover { background-color: #822d2d; }
+    form {
+      max-width: 600px; margin: 0 auto; background-color: rgba(255, 255, 255, 0.08);
+      padding: 25px; border-radius: 15px;
+    }
+    label { display: block; margin-top: 20px; font-weight: bold; color: #ffe5b4; }
+    input {
+      width: 100%; padding: 10px; margin-top: 5px; border-radius: 8px;
+      border: none; background-color: #fffaf2; font-size: 1rem;
+    }
+    button[type="submit"] {
+      display: block; margin: 30px auto 0; padding: 12px 30px;
+      background-color: #c96f46; color: white; font-weight: bold;
+      border: none; border-radius: 8px; cursor: pointer; font-size: 1.1rem;
+    }
+    button[type="submit"]:hover { background-color: #9e4d2c; }
+  </style>
+</head>
+<body>
+
+  <button type="button" class="btn-voltar" onclick="voltar()">⬅ Voltar</button>
+
+  <h1>Finalizar Compra</h1>
+
+  <div id="lista-produtos"></div>
+
+  <form onsubmit="return confirmarCompra()">
+    <label for="nome">Nome completo:</label>
+    <input type="text" id="nome" required>
+
+    <label for="endereco">Endereço:</label>
+    <input type="text" id="endereco" required>
+
+    <label for="cep">CEP:</label>
+    <input type="text" id="cep" required>
+
+    <label for="cartao">Cartão de crédito:</label>
+    <input type="text" id="cartao" required>
+
+    <button type="submit">Confirmar Compra</button>
+  </form>
+
+  <script>
+    const listaProdutos = document.getElementById('lista-produtos');
+    let carrinho = JSON.parse(localStorage.getItem('carrinho')) || [];
+
+    function renderizarCarrinho() {
+      listaProdutos.innerHTML = "";
+      if (carrinho.length > 0) {
+        carrinho.forEach((produto, index) => {
+          listaProdutos.innerHTML += `
+            <div class="produto">
+              <img src="${produto.imagem}" alt="${produto.nome}">
+              <h2>${produto.nome}</h2>
+              <p>Preço: R$ ${produto.preco.toFixed(2)}</p>
+              <button class="btn-excluir" onclick="excluirItem(${index})">🗑 Excluir</button>
+            </div>
+          `;
+        });
+      } else {
+        listaProdutos.innerHTML = "<p>Nenhum produto no carrinho.</p>";
+      }
+    }
+
+    function excluirItem(index) {
+      carrinho.splice(index, 1);
+      localStorage.setItem('carrinho', JSON.stringify(carrinho));
+      renderizarCarrinho();
+    }
+
+    function confirmarCompra() {
+      if (carrinho.length === 0) {
+        alert("Não há itens para comprar.");
+        return false;
+      }
+      alert("Compra confirmada! Obrigado por escolher o CarFé ☕.");
+      localStorage.removeItem("carrinho");
+      window.location.href = "index.html";
+      return false;
+    }
+
+    
+    function voltar() {
+      
+      if (window.history && window.history.length > 1) {
+        window.history.back();
+        
+        setTimeout(() => {
+          
+          if (!document.hidden) window.location.href = 'carrinho.html';
+        }, 300);
+      } else {
+        
+        window.location.href = 'carrinho.html';
+      }
+    }
+
+    renderizarCarrinho();
+  </script>
+</body>
+</html>
